@@ -114,10 +114,10 @@ export default function BookingModal() {
 
               {/* GHL Calendar iframe */}
               <iframe
-                src="https://api.leadconnectorhq.com/widget/booking/skLPTNg3PVxukFM8OQHW"
+                src="https://book.nxtapexai.com/widget/bookings/strategy122"
                 style={{ width: '100%', height: '1400px', border: 'none', display: 'block' }}
                 scrolling="no"
-                id="skLPTNg3PVxukFM8OQHW_1779295626870"
+                id="strategy122"
               />
             </motion.div>
           </motion.div>

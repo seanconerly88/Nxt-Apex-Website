@@ -7,7 +7,7 @@ import { LOOPS } from '@/lib/loopConfig';
 import { POSTS_BY_DATE } from '@/lib/blog';
 
 const EASE = [0.22, 1, 0.36, 1];
-const BOOKING_URL = 'https://api.leadconnectorhq.com/widget/booking/nxtapexai';
+const BOOKING_URL = 'https://book.nxtapexai.com/widget/bookings/strategy122';
 
 function formatDate(iso) {
   const [y, m, d] = iso.split('-').map(Number);

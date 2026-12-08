@@ -124,7 +124,7 @@ export default function BlogIndex() {
             We map where your leads are actually leaking and what it is costing. You leave knowing which loop to close first.
           </p>
           <motion.a
-            href="https://api.leadconnectorhq.com/widget/booking/nxtapexai"
+            href="https://book.nxtapexai.com/widget/bookings/strategy122"
             whileHover={reduceMotion ? {} : { scale: 1.03, y: -2 }}
             whileTap={{ scale: 0.97 }}
             className="inline-block px-9 py-4 rounded-xl font-bold text-black text-[15px]"

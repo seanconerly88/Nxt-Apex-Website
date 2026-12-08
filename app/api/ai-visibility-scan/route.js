@@ -368,7 +368,7 @@ function buildPartialReportEmail(businessName, city, domain, industry, analysis)
             <p style="margin:0 0 14px;font-size:13px;color:rgba(255,255,255,0.55);line-height:1.6;">The complete report includes your detailed findings, specific page-level fixes ranked by impact, and a full competitive breakdown. We walk through it together on a free 30-minute call.</p>
             <table width="100%" cellpadding="0" cellspacing="0">
               <tr><td align="center">
-                <a href="https://api.leadconnectorhq.com/widget/booking/nxtapexai"
+                <a href="https://book.nxtapexai.com/widget/bookings/strategy122"
                    style="display:inline-block;background:#C6A62C;color:#000;font-size:14px;font-weight:700;padding:12px 28px;border-radius:10px;text-decoration:none;">
                   Book Your Free Strategy Call →
                 </a>

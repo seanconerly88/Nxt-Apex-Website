@@ -117,7 +117,7 @@ export default function FAQPage() {
               Book a free 30-minute strategy call.
             </h2>
             <a
-              href="https://api.leadconnectorhq.com/widget/booking/nxtapexai"
+              href="https://book.nxtapexai.com/widget/bookings/strategy122"
               className="inline-block px-8 py-4 rounded-xl font-bold text-black text-base transition-all duration-200 hover:-translate-y-0.5"
               style={{ backgroundColor: '#C6A62C', boxShadow: '0 6px 28px rgba(198,166,44,0.35)' }}
             >

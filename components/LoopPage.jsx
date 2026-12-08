@@ -10,7 +10,7 @@ import { LOOPS, LOOP_ORDER } from '@/lib/loopConfig';
 
 const EASE = [0.22, 1, 0.36, 1];
 const SITE_URL = 'https://nxtapexai.com';
-const BOOKING_URL = 'https://api.leadconnectorhq.com/widget/booking/nxtapexai';
+const BOOKING_URL = 'https://book.nxtapexai.com/widget/bookings/strategy122';
 
 function FAQItem({ faq, isOpen, onToggle }) {
   return (

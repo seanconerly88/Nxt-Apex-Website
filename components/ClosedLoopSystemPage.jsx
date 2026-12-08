@@ -10,7 +10,7 @@ import { LOOPS, LOOP_ORDER } from '@/lib/loopConfig';
 import { ANSWER_HEADING, ANSWER_BODY, FAQS } from '@/lib/closedLoopSystem';
 
 const EASE = [0.22, 1, 0.36, 1];
-const BOOKING_URL = 'https://api.leadconnectorhq.com/widget/booking/nxtapexai';
+const BOOKING_URL = 'https://book.nxtapexai.com/widget/bookings/strategy122';
 
 function LoopRing({ inView, delay, reduceMotion }) {
   const C = 2 * Math.PI * 13;

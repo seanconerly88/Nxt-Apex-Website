@@ -381,7 +381,7 @@ function buildEmailHTML(s1, s2, s3, aiToolsArr, painPoint, bizType) {
           </table>
           <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:8px;">
             <tr><td align="center">
-              <a href="https://api.leadconnectorhq.com/widget/booking/nxtapexai"
+              <a href="https://book.nxtapexai.com/widget/bookings/strategy122"
                  style="display:inline-block;background:#C6A62C;color:#000000;font-size:15px;font-weight:700;padding:14px 32px;border-radius:10px;text-decoration:none;">
                 Book Your Free Strategy Call →
               </a>

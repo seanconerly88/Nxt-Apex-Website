@@ -347,7 +347,7 @@ export default function VerticalPage({ vertical, schema }) {
                   className="flex flex-wrap items-center gap-4 mb-10"
                 >
                   <motion.a
-                    href="https://api.leadconnectorhq.com/widget/booking/nxtapexai"
+                    href="https://book.nxtapexai.com/widget/bookings/strategy122"
                     whileHover={{ scale: 1.03, y: -2 }}
                     whileTap={{ scale: 0.97 }}
                     className="inline-block px-7 py-3.5 rounded-xl font-bold text-black text-[15px]"
@@ -630,7 +630,7 @@ export default function VerticalPage({ vertical, schema }) {
                 We walk through your AI Visibility Report together. You leave with a clear picture of exactly what to fix and in what order.
               </p>
               <motion.a
-                href="https://api.leadconnectorhq.com/widget/booking/nxtapexai"
+                href="https://book.nxtapexai.com/widget/bookings/strategy122"
                 whileHover={{ scale: 1.03, y: -2 }}
                 whileTap={{ scale: 0.97 }}
                 className="inline-block px-9 py-4 rounded-xl font-bold text-black text-[15px]"
