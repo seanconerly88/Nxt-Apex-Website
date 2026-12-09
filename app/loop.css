@@ -253,3 +253,4 @@ header.nx{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(6,10,24
 .nx .lfform input:focus{outline:2px solid var(--gold2);outline-offset:1px}
 .nx .btn:disabled{opacity:.6;cursor:default}
 header.nx .btn{font-size:14px;min-height:44px}
+header.nx .logoimg{height:36px;width:auto;display:block}

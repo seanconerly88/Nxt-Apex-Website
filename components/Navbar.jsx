@@ -17,12 +17,7 @@ const LINKS = [
 ];
 
 function Mark() {
-  return (
-    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
-      <ellipse cx="15" cy="15" rx="12" ry="6.5" fill="none" stroke="#C6A62C" strokeWidth="3" />
-      <circle cx="25.4" cy="18.2" r="3" fill="#E8C84A" />
-    </svg>
-  );
+  return <img src="/logo-trans-light.png" alt="" className="logoimg" />;
 }
 
 export default function Navbar({ ctaLabel, ctaHref }) {
