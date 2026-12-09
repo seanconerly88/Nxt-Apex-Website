@@ -1,152 +1,101 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useBooking } from '@/contexts/BookingContext';
 
+const SOLUTIONS = {
+  insurance: { href: '/insurance', name: 'Insurance Loop', line: 'Attract, convert, and retain leads.' },
+  med: { href: '/med-spa', name: 'Med Loop', line: 'Systems that make every client feel remembered, so first visits turn into regulars.' },
+  home: { href: '/home-services', name: 'Home Loop', line: 'Home services, pest control, accountants. Every call answered, every customer back next season.' },
+};
+
+const LINKS = [
+  { label: 'Case studies', href: '/case-studies' },
+  { label: 'Field notes', href: '/blog' },
+  { label: 'FAQ', href: '/faq' },
+];
+
+function Mark() {
+  return (
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+      <ellipse cx="15" cy="15" rx="12" ry="6.5" fill="none" stroke="#C6A62C" strokeWidth="3" />
+      <circle cx="25.4" cy="18.2" r="3" fill="#E8C84A" />
+    </svg>
+  );
+}
+
 export default function Navbar({ ctaLabel, ctaHref }) {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
   const { openModal } = useBooking();
+  const [solOpen, setSolOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const solRef = useRef(null);
+  const closeTimer = useRef(null);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 24);
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onDoc = e => { if (solRef.current && !solRef.current.contains(e.target)) setSolOpen(false); };
+    const onKey = e => { if (e.key === 'Escape') { setSolOpen(false); setMobileOpen(false); } };
+    document.addEventListener('click', onDoc);
+    document.addEventListener('keydown', onKey);
+    return () => { document.removeEventListener('click', onDoc); document.removeEventListener('keydown', onKey); };
   }, []);
 
-  const links = [
-    { label: 'Assessment', href: '/' },
-    { label: 'The System', href: '/closed-loop-system' },
-    { label: 'Case Studies', href: '/case-studies' },
-    { label: 'AEO Services', href: '/aeo-services' },
-    { label: 'Field Notes', href: '/blog' },
-    { label: 'FAQ', href: '/faq' },
-  ];
+  const hoverable = () => typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches;
+  const item = s => (
+    <Link className="mitem" href={s.href} onClick={() => setSolOpen(false)}>
+      <b>{s.name}</b><span>{s.line}</span>
+    </Link>
+  );
+
+  const cta = ctaHref
+    ? <Link className="btn gold" href={ctaHref}>{ctaLabel || 'Book a call'}</Link>
+    : <button type="button" className="btn gold" onClick={openModal}>Book a call</button>;
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-white/95 backdrop-blur-md shadow-[0_1px_20px_rgba(0,0,0,0.06)]'
-          : 'bg-transparent'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          {/* Logo, Trans Light on dark hero, Trans Dark on white nav */}
-          <a href="/" className="flex items-center gap-2.5">
-            <img
-              src={scrolled ? '/logo-trans-dark.png' : '/logo-trans-light.png'}
-              alt="NXT APEX AI"
-              className="h-10 w-auto transition-all duration-300"
-            />
-            <span
-              className="text-xl font-extrabold tracking-tight transition-colors duration-300"
-              style={{ color: scrolled ? '#111111' : '#ffffff' }}
-            >
-              Nxt Apex
-            </span>
-          </a>
-
-          {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-8">
-            {links.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className="text-sm font-medium text-gray-600 hover:text-[#C6A62C] transition-colors duration-200"
-              >
-                {link.label}
-              </Link>
-            ))}
-            <div className="w-px h-5 bg-gray-200" />
-            <a
-              href="tel:+15042904780"
-              className="text-sm font-semibold text-gray-700 hover:text-[#C6A62C] transition-colors duration-200"
-            >
-              (504) 290-4780
-            </a>
-          </nav>
-
-          {/* CTA */}
-          <div className="hidden md:block">
-            {ctaHref ? (
-              <Link
-                href={ctaHref}
-                className="inline-flex items-center px-5 py-2.5 rounded-lg text-white text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
-                style={{ backgroundColor: '#C6A62C', boxShadow: '0 2px 12px rgba(198,166,44,0.28)' }}
-              >
-                {ctaLabel || 'Book Assessment'}
-              </Link>
-            ) : (
-              <button
-                onClick={openModal}
-                className="inline-flex items-center px-5 py-2.5 rounded-lg text-white text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
-                style={{ backgroundColor: '#C6A62C', boxShadow: '0 2px 12px rgba(198,166,44,0.28)' }}
-              >
-                Book Assessment
-              </button>
-            )}
-          </div>
-
-          {/* Mobile toggle */}
-          <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden p-2 rounded-lg text-gray-700"
-            aria-label="Toggle navigation"
+    <header className="nx">
+      <div className="wrap nav">
+        <Link className="logo" href="/" aria-label="Nxt Apex AI home"><Mark />Nxt Apex</Link>
+        <nav className="links" aria-label="Main">
+          <div
+            ref={solRef}
+            className={`sol${solOpen ? ' open' : ''}`}
+            onMouseEnter={() => { if (hoverable()) { clearTimeout(closeTimer.current); setSolOpen(true); } }}
+            onMouseLeave={() => { if (hoverable()) closeTimer.current = setTimeout(() => setSolOpen(false), 160); }}
           >
-            <div className={`w-5 h-0.5 bg-current mb-1.5 transition-all duration-200 ${mobileOpen ? 'rotate-45 translate-y-2' : ''}`} />
-            <div className={`w-5 h-0.5 bg-current mb-1.5 transition-all duration-200 ${mobileOpen ? 'opacity-0' : ''}`} />
-            <div className={`w-5 h-0.5 bg-current transition-all duration-200 ${mobileOpen ? '-rotate-45 -translate-y-2' : ''}`} />
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2 }}
-            className="md:hidden bg-white border-t border-gray-100 overflow-hidden"
-          >
-            <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col gap-4">
-              {links.map((link) => (
-                <Link
-                  key={link.label}
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="text-sm font-medium text-gray-700 py-1 hover:text-[#C6A62C] transition-colors"
-                >
-                  {link.label}
-                </Link>
-              ))}
-              {ctaHref ? (
-                <Link
-                  href={ctaHref}
-                  onClick={() => setMobileOpen(false)}
-                  className="inline-flex items-center justify-center px-5 py-3 rounded-xl text-white text-sm font-semibold mt-2"
-                  style={{ backgroundColor: '#C6A62C' }}
-                >
-                  {ctaLabel || 'Book Assessment'}
-                </Link>
-              ) : (
-                <button
-                  onClick={() => { openModal(); setMobileOpen(false); }}
-                  className="inline-flex items-center justify-center px-5 py-3 rounded-xl text-white text-sm font-semibold mt-2"
-                  style={{ backgroundColor: '#C6A62C' }}
-                >
-                  Book Assessment
-                </button>
-              )}
+            <button type="button" className="solbtn" aria-expanded={solOpen} aria-controls="nx-mega" onClick={() => setSolOpen(v => !v)}>
+              Solutions
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
+            </button>
+            <div className="mega" id="nx-mega">
+              <div className="mcol"><div className="mhead">Insurance</div>{item(SOLUTIONS.insurance)}</div>
+              <div className="mcol"><div className="mhead">Local businesses</div>{item(SOLUTIONS.med)}{item(SOLUTIONS.home)}</div>
+              <div className="mfeat">
+                <div className="mhead">Insurance</div>
+                <b>Insurance Loop</b>
+                <p>An agency we work with went from 13 hours to 90 seconds to call back a new lead.</p>
+                <Link href="/insurance" onClick={() => setSolOpen(false)}>Explore Insurance Loop →</Link>
+              </div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+          {LINKS.map(l => <Link key={l.href} href={l.href}>{l.label}</Link>)}
+        </nav>
+        <span className="phone">(504) 290-4780</span>
+        {cta}
+        <button type="button" className="menubtn" aria-expanded={mobileOpen} aria-controls="nx-mobile" aria-label="Open menu" onClick={() => setMobileOpen(v => !v)}>
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
+        </button>
+      </div>
+      <div className={`wrap mobile${mobileOpen ? ' open' : ''}`} id="nx-mobile" onClick={e => { if (e.target.closest('a')) setMobileOpen(false); }}>
+        <div className="mgrp">Insurance</div>
+        <Link href="/insurance">Insurance Loop</Link>
+        <div className="mgrp">Local businesses</div>
+        <Link href="/med-spa">Med Loop</Link>
+        <Link href="/home-services">Home Loop</Link>
+        {LINKS.map(l => <Link key={l.href} href={l.href}>{l.label}</Link>)}
+        {ctaHref
+          ? <Link className="btn gold" href={ctaHref}>{ctaLabel || 'Book a call'}</Link>
+          : <button type="button" className="btn gold" onClick={() => { setMobileOpen(false); openModal(); }}>Book a call</button>}
+      </div>
     </header>
   );
 }

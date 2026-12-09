@@ -21,7 +21,9 @@ const LOOP_LINKS = [
 ];
 
 const SERVICES = [
-  { label: 'AI Readiness Assessment', href: '/' },
+  { label: 'Insurance Loop', href: '/insurance' },
+  { label: 'Med Loop', href: '/med-spa' },
+  { label: 'Home Loop', href: '/home-services' },
   { label: 'Case Studies', href: '/case-studies' },
   { label: 'AEO Services', href: '/aeo-services' },
   { label: 'Field Notes', href: '/blog' },
@@ -55,7 +57,7 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <p className="text-white/25 text-[11px] font-bold uppercase tracking-widest mb-4">Services</p>
+            <p className="text-white/25 text-[11px] font-bold uppercase tracking-widest mb-4">Solutions</p>
             <ul className="space-y-2.5">
               {SERVICES.map(link => (
                 <li key={link.href}>
@@ -72,7 +74,7 @@ export default function Footer() {
 
           {/* The Six Loops */}
           <div>
-            <p className="text-white/25 text-[11px] font-bold uppercase tracking-widest mb-4">The Six Loops</p>
+            <p className="text-white/25 text-[11px] font-bold uppercase tracking-widest mb-4">Systems</p>
             <ul className="space-y-2.5">
               {LOOP_LINKS.map(link => (
                 <li key={link.href}>
