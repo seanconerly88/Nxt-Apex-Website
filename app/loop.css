@@ -247,10 +247,6 @@ header.nx{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(6,10,24
 .nx .runner{animation:nxrun 5s linear infinite}
 @keyframes run{from{left:0}to{left:100%}}
 .nx.nxpage{padding-top:72px}
-.nx .lfform{display:grid;gap:8px;margin:0 0 14px}
-.nx .lfform input{min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--ink);font-size:16px;font-family:inherit}
-.nx .lfform input::placeholder{color:var(--dim)}
-.nx .lfform input:focus{outline:2px solid var(--gold2);outline-offset:1px}
 .nx .btn:disabled{opacity:.6;cursor:default}
 header.nx .btn{font-size:14px;min-height:44px}
 header.nx .logoimg{height:36px;width:auto;display:block}

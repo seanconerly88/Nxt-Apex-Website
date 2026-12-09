@@ -19,8 +19,6 @@ const WHY = [
 export default function LeakFinder() {
   const { openModal } = useBooking();
   const [ans, setAns] = useState([null, null, null]);
-  const [form, setForm] = useState({ name: '', email: '', phone: '' });
-  const [status, setStatus] = useState('idle');
 
   const max = Math.max(...ans.map(x => x ?? -1));
   const worst = max > 0 ? [1, 0, 2].find(i => ans[i] === max) : -1;
@@ -30,26 +28,6 @@ export default function LeakFinder() {
   let text = 'Your biggest leak shows up here as you go.';
   if (worst >= 0) { verdict = `Biggest leak: ${NAMES[worst]}`; text = WHY[worst]; }
   else if (done) { verdict = 'No obvious leak'; text = 'Your loop looks healthy. On a call we can check the numbers behind it.'; }
-
-  async function submit(e) {
-    e.preventDefault();
-    if (!form.email.trim()) return;
-    setStatus('sending');
-    try {
-      const res = await fetch('/api/leak-finder', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          answers: Object.fromEntries(KEYS.map((k, i) => [k, QUESTIONS[i][1][ans[i]]])),
-          leak: worst >= 0 ? NAMES[worst] : 'None',
-          ...form,
-        }),
-      });
-      setStatus(res.ok ? 'sent' : 'error');
-    } catch {
-      setStatus('error');
-    }
-  }
 
   return (
     <div className="quiz">
@@ -82,19 +60,6 @@ export default function LeakFinder() {
             </div>
           ))}
         </div>
-
-        {done && status !== 'sent' && (
-          <form className="lfform" onSubmit={submit}>
-            <p className="vtext" style={{ marginTop: 0 }}>Want this looked at? Leave your details and we&apos;ll follow up with what we&apos;d fix first.</p>
-            <input id="lf-name" placeholder="Name" autoComplete="name" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
-            <input id="lf-email" type="email" required placeholder="Email" autoComplete="email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />
-            <input id="lf-phone" type="tel" placeholder="Phone (optional)" autoComplete="tel" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} />
-            <button type="submit" className="btn ghost" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Send me the fix'}</button>
-            {status === 'error' && <p className="vtext" style={{ color: 'var(--leak)' }}>That didn&apos;t go through. Try again, or book a call below.</p>}
-          </form>
-        )}
-        {status === 'sent' && <p className="vtext" style={{ color: 'var(--gold2)', marginBottom: 14 }}>Got it. We&apos;ll be in touch about your {worst >= 0 ? NAMES[worst].toLowerCase() : ''} loop.</p>}
-
         <button type="button" className="btn gold" style={{ width: '100%' }} onClick={openModal}>Book a call to fix it</button>
       </aside>
     </div>

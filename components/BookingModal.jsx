@@ -14,9 +14,25 @@ const SOURCE_OPTIONS = [
   'Other',
 ];
 
+const CALENDAR_URL = 'https://book.nxtapexai.com/widget/bookings/strategy122';
+
 export default function BookingModal() {
-  const { isOpen, closeModal } = useBooking();
+  const { isOpen, openModal, closeModal } = useBooking();
   const [source, setSource] = useState('');
+
+  // Any plain link to the calendar opens this popup instead of a new page.
+  // The link still works on its own if this script never runs.
+  useEffect(() => {
+    const onClick = (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = e.target.closest?.(`a[href^="${CALENDAR_URL}"]`);
+      if (!a) return;
+      e.preventDefault();
+      openModal();
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, [openModal]);
 
   // Lock body scroll when open
   useEffect(() => {
